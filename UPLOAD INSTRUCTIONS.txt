@@ -1,0 +1,10 @@
+Medicine quiz upload files
+
+Copy these into the root of your GitHub repository:
+1. Medicine QBank - Interactive Revision.html
+2. qbank-images (the complete folder; it contains 225 referenced images)
+3. Medicine PYQs Marrow - Interactive Revision.html
+
+Keep the qbank-images folder beside the QBank HTML file. The QBank now loads those images from this folder and has no missing remote image references. If you copy only the HTML file, the questions that use pictures will not show them.
+
+After copying, use GitHub Desktop to commit and push. GitHub Pages will then publish the updated pages and images.
