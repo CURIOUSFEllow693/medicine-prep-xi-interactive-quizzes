@@ -98,7 +98,7 @@ function renderQuestion(){
 }
 function back(){save();active=null;$('study').classList.add('hidden');$('dashboard').classList.remove('hidden');renderTopics();window.scrollTo(0,0)}
 $('back').addEventListener('click',back);$('previous').addEventListener('click',()=>{if(position>0){position--;renderQuestion();window.scrollTo(0,0)}});$('next').addEventListener('click',()=>{if(position<order.length-1){position++;renderQuestion();window.scrollTo(0,0)}});
-$('mark-review-top').addEventListener('click',()=>{const s=qstate(currentQuestion());s.review=!s.review;save();renderQuestion()});
+
 $('shuffle').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}position=0;renderQuestion();window.scrollTo(0,0)});
 $('reset-topic').addEventListener('click',()=>{if(!active)return;for(const q of active.questions)delete state[q.id];save();order=active.questions.map((_,i)=>i);position=0;renderQuestion()});
 $('search').addEventListener('input',renderTopics);$('system-filter').addEventListener('change',renderTopics);$('status-filter').addEventListener('change',renderTopics);
