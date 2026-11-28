@@ -29,7 +29,7 @@ button.action{border:1px solid #555;background:transparent;color:#f4f4f5;border-
 <h2 id="topic-title" class="section-heading"></h2><p id="topic-subtitle" class="section-intro"></p>
 <div class="meter"><span id="meter-fill"></span></div>
 <div id="question-card" class="question-card"></div>
-<div class="question-actions"><button id="previous" class="action">Previous</button><button id="next" class="action">Next</button><button id="mark-review" class="action">Mark for review</button></div>
+<div class="question-actions"><button id="previous" class="action">Previous</button><button id="next" class="action">Next</button></div>
 <div id="topic-finish" class="topic-finish hidden"></div>
 </section>
 </main>
@@ -84,9 +84,7 @@ function renderQuestion(){
  const feedback=document.createElement('div');
  if(s.solved){feedback.className='feedback good';feedback.textContent=s.firstTryCorrect?'Correct on the first try.':'Correct.';card.appendChild(feedback)}
  else if(s.revealed){feedback.className='feedback bad';feedback.textContent='Not quite. The correct answer and explanation are shown below.';card.appendChild(feedback)}
- const controls=document.createElement('div');controls.className='question-actions';
- const review=document.createElement('button');review.className='action';review.textContent=s.review?'Remove review mark':'Mark for review';review.addEventListener('click',()=>{s.review=!s.review;save();renderQuestion()});controls.appendChild(review);
- card.appendChild(controls);
+
  if(s.solved||s.revealed){
   const ans=document.createElement('div');ans.className='explanation';const heading=document.createElement('h4');heading.textContent='Answer and explanation';ans.appendChild(heading);
   const answer=document.createElement('div');answer.innerHTML=q.explanation||'';ans.appendChild(answer);
@@ -100,7 +98,7 @@ function renderQuestion(){
 }
 function back(){save();active=null;$('study').classList.add('hidden');$('dashboard').classList.remove('hidden');renderTopics();window.scrollTo(0,0)}
 $('back').addEventListener('click',back);$('previous').addEventListener('click',()=>{if(position>0){position--;renderQuestion();window.scrollTo(0,0)}});$('next').addEventListener('click',()=>{if(position<order.length-1){position++;renderQuestion();window.scrollTo(0,0)}});
-$('mark-review').addEventListener('click',()=>{const s=qstate(currentQuestion());s.review=!s.review;save();renderQuestion()});
+$('mark-review-top').addEventListener('click',()=>{const s=qstate(currentQuestion());s.review=!s.review;save();renderQuestion()});
 $('shuffle').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}position=0;renderQuestion();window.scrollTo(0,0)});
 $('reset-topic').addEventListener('click',()=>{if(!active)return;for(const q of active.questions)delete state[q.id];save();order=active.questions.map((_,i)=>i);position=0;renderQuestion()});
 $('search').addEventListener('input',renderTopics);$('system-filter').addEventListener('change',renderTopics);$('status-filter').addEventListener('change',renderTopics);
@@ -131,7 +129,7 @@ window.quizMode='study';
  const missed=document.createElement('button');missed.className='action';missed.textContent='Review missed / flagged';
  const hint=document.createElement('span');hint.className='hint';hint.textContent='Keys: ←/→ move · A–D choose · F flag';
  bar.append(mode,submit,topicLink,questionLink,missed,hint);$('question-card').insertAdjacentElement('beforebegin',bar);
- const makeQuestionNav=()=>{const n=document.createElement('div');n.className='question-nav top';n.setAttribute('aria-label','Question navigator');return n};const navTop=makeQuestionNav();$('question-card').insertAdjacentElement('beforebegin',navTop);const topControls=document.createElement('div');topControls.className='question-actions question-actions-top';for(const [id,label,target] of [['previous-top','Previous','previous'],['next-top','Next','next'],['mark-review-top','Mark for review','mark-review']]){const b=document.createElement('button');b.id=id;b.type='button';b.className='action';b.textContent=label;b.addEventListener('click',()=>$(target).click());topControls.appendChild(b)}navTop.insertAdjacentElement('afterend',topControls);
+ const makeQuestionNav=()=>{const n=document.createElement('div');n.className='question-nav top';n.setAttribute('aria-label','Question navigator');return n};const navTop=makeQuestionNav();$('question-card').insertAdjacentElement('beforebegin',navTop);const topControls=document.createElement('div');topControls.className='question-actions question-actions-top';for(const [id,label,target] of [['previous-top','Previous','previous'],['next-top','Next','next'],['mark-review-top','Mark for review','mark-review']]){const b=document.createElement('button');b.id=id;b.type='button';b.className='action';b.textContent=label;b.addEventListener('click',()=>{if(id==='mark-review-top'){const current=qstate(currentQuestion());current.review=!current.review;save();renderQuestion()}else $(target).click()});topControls.appendChild(b)}navTop.insertAdjacentElement('afterend',topControls);
  const baseRender=renderQuestion;
  renderQuestion=function(){baseRender();if(!active)return;submit.hidden=window.quizMode!=='exam'||!!qstate(currentQuestion()).solved||!!qstate(currentQuestion()).revealed;mode.textContent=window.quizMode==='exam'?'Exam mode':'Study mode';mode.classList.toggle('active',window.quizMode==='study');navTop.replaceChildren();for(let i=0;i<order.length;i++){const q=active.questions[order[i]],s=qstate(q),b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.title=`Question ${i+1} · ${q.id}`;if(i===position)b.classList.add('current');if(s.solved)b.classList.add('correct');if(s.revealed)b.classList.add('incorrect');if(s.review)b.classList.add('flagged');b.addEventListener('click',()=>{position=i;renderQuestion();window.scrollTo(0,0)});navTop.appendChild(b)}$('previous-top').disabled=position===0;$('next-top').disabled=position===order.length-1;$('mark-review-top').textContent=qstate(currentQuestion()).review?'Remove review mark':'Mark for review';};
  mode.addEventListener('click',()=>{window.quizMode=window.quizMode==='study'?'exam':'study';renderQuestion()});
