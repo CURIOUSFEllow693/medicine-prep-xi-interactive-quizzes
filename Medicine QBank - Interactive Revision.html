@@ -112,7 +112,7 @@ function boot(){
   if(targetQuestion){
    for(const sec of DATA.sections){const found=sec.questions.findIndex(q=>q.id===targetQuestion);if(found>=0){openTopic(sec.id);position=found;renderQuestion();window.scrollTo(0,0);return;}}
   }else{
-   const targetTopic=deep.get('topic');if(targetTopic&&DATA.sections.some(s=>s.id===targetTopic))openTopic(targetTopic);
+   const targetTopic=deep.get('topic');if(targetTopic){const normalize=id=>String(id||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');const section=DATA.sections.find(s=>s.id===targetTopic)||DATA.sections.find(s=>normalize(s.id)===normalize(targetTopic));if(section)openTopic(section.id);}
   }
  };
  applyDeepLink();
