@@ -188,50 +188,345 @@ boot();
   });
  }
 
- // Apply open-count transparency & color depth to dashboard topic cards
+ const D2={"enabled":true,"model":"gemini-decision-2","meta":{"scored_secs":15,"total_secs":15,"direct_secs":15,"rollup_secs":0,"tier_counts":{"p0_urgent":15,"p1_high":0,"p2_standard":0,"p3_maintenance":0}},"chapters":{"topic:5:2":{"t":0,"r":139.68,"e":2.55,"d":2.36,"u":0.77,"g":0.95,"m":"comparison_table","title":"67. Acute Myeloid Leukemia (p. 441)","rs":"Tier p0_urgent (urgency 0.77): importance 2.55/3, difficulty 2.36/3, high-yield 97%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:0:22":{"t":0,"r":136.09,"e":2.62,"d":1.7,"u":0.74,"g":0.94,"m":"active_recall_mcqs","title":"23. Rheumatic Heart Disease (p. 157)","rs":"Tier p0_urgent (urgency 0.74): importance 2.62/3, difficulty 1.70/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:2:5":{"t":0,"r":136.94,"e":2.56,"d":1.92,"u":0.8,"g":0.96,"m":"comparison_table","title":"41. Diseases of Thyroid (p. 270)","rs":"Tier p0_urgent (urgency 0.80): importance 2.56/3, difficulty 1.92/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:6:6":{"t":0,"r":137.34,"e":2.58,"d":1.97,"u":0.74,"g":0.94,"m":"active_recall_mcqs","title":"83. Parkinsonism and Parkinsons Disease (p. 555)","rs":"Tier p0_urgent (urgency 0.74): importance 2.58/3, difficulty 1.97/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:9:5":{"t":0,"r":137.49,"e":2.67,"d":1.87,"u":0.75,"g":0.95,"m":"active_recall_mcqs","title":"120. Pneumonia (p. 769)","rs":"Tier p0_urgent (urgency 0.75): importance 2.67/3, difficulty 1.87/3, high-yield 94%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:3:9":{"t":0,"r":135.34,"e":2.36,"d":2.03,"u":0.77,"g":0.97,"m":"comparison_table","title":"56. Renal Tubular Acidosis (p. 372)","rs":"Tier p0_urgent (urgency 0.77): importance 2.36/3, difficulty 2.03/3, high-yield 96%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:2:0":{"t":0,"r":137.85,"e":2.72,"d":1.77,"u":0.78,"g":0.96,"m":"comparison_table","title":"36. Diabetes Mellitus Part 1 (p. 229)","rs":"Tier p0_urgent (urgency 0.78): importance 2.72/3, difficulty 1.77/3, high-yield 98%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:6:0":{"t":0,"r":136.95,"e":2.7,"d":1.73,"u":0.81,"g":0.94,"m":"active_recall_mcqs","title":"77. Stroke (p. 503)","rs":"Tier p0_urgent (urgency 0.81): importance 2.70/3, difficulty 1.73/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:0:26":{"t":0,"r":135.18,"e":2.49,"d":1.85,"u":0.74,"g":0.93,"m":"active_recall_mcqs","title":"27. Cardiology Image Based Question (p. 180)","rs":"Tier p0_urgent (urgency 0.74): importance 2.49/3, difficulty 1.85/3, high-yield 95%, gap risk 93% -> Active Recall MCQs.","sc":"chapter"},"topic:0:11":{"t":0,"r":139.24,"e":2.6,"d":2.19,"u":0.82,"g":0.97,"m":"active_recall_mcqs","title":"12. ECG and Arrhythmias (p. 72)","rs":"Tier p0_urgent (urgency 0.82): importance 2.60/3, difficulty 2.19/3, high-yield 97%, gap risk 97% -> Active Recall MCQs.","sc":"chapter"},"topic:2:2":{"t":0,"r":139.27,"e":2.68,"d":2.05,"u":0.76,"g":0.97,"m":"comparison_table","title":"38. Diabetic Ketoacidosis and Hyperosmolar Coma (p. 248)","rs":"Tier p0_urgent (urgency 0.76): importance 2.68/3, difficulty 2.05/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:0:5":{"t":1,"r":113.33,"e":2.63,"d":2.02,"u":0.73,"g":0.94,"m":"active_recall_mcqs","title":"6. Aortic Stenosis (p. 36)","rs":"Tier p1_high (urgency 0.73): importance 2.63/3, difficulty 2.02/3, high-yield 98%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:8:1":{"t":0,"r":137.31,"e":2.53,"d":2.03,"u":0.77,"g":0.96,"m":"comparison_table","title":"105. Hepatitis C-D and Fulminant Hepatic Failure (p. 692)","rs":"Tier p0_urgent (urgency 0.77): importance 2.53/3, difficulty 2.03/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:3:6":{"t":0,"r":137.68,"e":2.65,"d":1.87,"u":0.78,"g":0.97,"m":"comparison_table","title":"53. Acute Kidney Injury (p. 346)","rs":"Tier p0_urgent (urgency 0.78): importance 2.65/3, difficulty 1.87/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:3:5":{"t":0,"r":136.79,"e":2.52,"d":1.93,"u":0.74,"g":0.97,"m":"comparison_table","title":"52. Kidney Urine analysis (p. 339)","rs":"Tier p0_urgent (urgency 0.74): importance 2.52/3, difficulty 1.93/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:2:9":{"t":1,"r":111.11,"e":2.49,"d":1.9,"u":0.71,"g":0.97,"m":"comparison_table","title":"45. Diseases of Anterior Pituitary (p. 299)","rs":"Tier p1_high (urgency 0.71): importance 2.49/3, difficulty 1.90/3, high-yield 98%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:6:7":{"t":0,"r":138.44,"e":2.66,"d":1.99,"u":0.78,"g":0.94,"m":"active_recall_mcqs","title":"84. Myasthenia Gravis (p. 563)","rs":"Tier p0_urgent (urgency 0.78): importance 2.66/3, difficulty 1.99/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:6:3":{"t":0,"r":134.17,"e":2.43,"d":1.78,"u":0.74,"g":0.95,"m":"flowchart_drill","title":"80. Raised ICP and Brain Death (p. 533)","rs":"Tier p0_urgent (urgency 0.74): importance 2.43/3, difficulty 1.78/3, high-yield 95%, gap risk 95% -> Flowchart Drill.","sc":"chapter"},"topic:9:14":{"t":0,"r":135.35,"e":2.49,"d":1.88,"u":0.7,"g":0.94,"m":"comparison_table","title":"129. Flow Volume Curve, Spirometry and DLCO (p. 823)","rs":"Tier p0_urgent (urgency 0.70): importance 2.49/3, difficulty 1.88/3, high-yield 94%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:0:20":{"t":0,"r":136.37,"e":2.68,"d":1.66,"u":0.75,"g":0.93,"m":"active_recall_mcqs","title":"21. Congestive Heart Failure (p. 145)","rs":"Tier p0_urgent (urgency 0.75): importance 2.68/3, difficulty 1.66/3, high-yield 97%, gap risk 93% -> Active Recall MCQs.","sc":"chapter"},"topic:6:4":{"t":0,"r":137.57,"e":2.64,"d":1.88,"u":0.81,"g":0.96,"m":"comparison_table","title":"81. Meningitis Part 1 (p. 542)","rs":"Tier p0_urgent (urgency 0.81): importance 2.64/3, difficulty 1.88/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:0:14":{"t":0,"r":139.21,"e":2.74,"d":1.97,"u":0.84,"g":0.94,"m":"active_recall_mcqs","title":"15. Ischemic Heart Disease Part 2 (p. 103)","rs":"Tier p0_urgent (urgency 0.84): importance 2.74/3, difficulty 1.97/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:3:1":{"t":0,"r":135.95,"e":2.31,"d":2.22,"u":0.78,"g":0.97,"m":"comparison_table","title":"48. Bartter Syndrome, Gitelman Syndrome, Liddle Syndrome and Comparison with SIADH (p. 317)","rs":"Tier p0_urgent (urgency 0.78): importance 2.31/3, difficulty 2.22/3, high-yield 95%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:8:8":{"t":1,"r":109.45,"e":2.21,"d":2.17,"u":0.71,"g":0.96,"m":"comparison_table","title":"112. Hereditary Hyperbilirubinemia (p. 734)","rs":"Tier p1_high (urgency 0.71): importance 2.21/3, difficulty 2.17/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:9:4":{"t":1,"r":110.22,"e":2.36,"d":2.03,"u":0.67,"g":0.96,"m":"comparison_table","title":"119. Bronchiectasis (p. 765)","rs":"Tier p1_high (urgency 0.67): importance 2.36/3, difficulty 2.03/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:0:24":{"t":0,"r":137.76,"e":2.5,"d":2.16,"u":0.78,"g":0.95,"m":"comparison_table","title":"25. Cardiomyopathy (p. 171)","rs":"Tier p0_urgent (urgency 0.78): importance 2.50/3, difficulty 2.16/3, high-yield 97%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:9:1":{"t":1,"r":108.47,"e":2.44,"d":1.65,"u":0.66,"g":0.93,"m":"active_recall_mcqs","title":"116. Obstructive Sleep Apnea (p. 751)","rs":"Tier p1_high (urgency 0.66): importance 2.44/3, difficulty 1.65/3, high-yield 97%, gap risk 93% -> Active Recall MCQs.","sc":"chapter"},"topic:6:13":{"t":0,"r":135.34,"e":2.44,"d":1.91,"u":0.74,"g":0.95,"m":"comparison_table","title":"90. Syringomelia and Conus Medullaris Syndrome (p. 594)","rs":"Tier p0_urgent (urgency 0.74): importance 2.44/3, difficulty 1.91/3, high-yield 95%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:8:0":{"t":0,"r":138.41,"e":2.62,"d":2.04,"u":0.82,"g":0.96,"m":"comparison_table","title":"104. Hepatitis B (p. 684)","rs":"Tier p0_urgent (urgency 0.82): importance 2.62/3, difficulty 2.04/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:7:1":{"t":0,"r":137.37,"e":2.62,"d":1.93,"u":0.76,"g":0.94,"m":"active_recall_mcqs","title":"97. Rheumatoid Arthritis (p. 643)","rs":"Tier p0_urgent (urgency 0.76): importance 2.62/3, difficulty 1.93/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:7:3":{"t":0,"r":135.41,"e":2.38,"d":2.03,"u":0.69,"g":0.95,"m":"comparison_table","title":"99. Vasculitis (p. 654)","rs":"Tier p0_urgent (urgency 0.69): importance 2.38/3, difficulty 2.03/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:6:2":{"t":0,"r":135.74,"e":2.63,"d":1.73,"u":0.77,"g":0.93,"m":"comparison_table","title":"79. Epilepsy and EEG (p. 521)","rs":"Tier p0_urgent (urgency 0.77): importance 2.63/3, difficulty 1.73/3, high-yield 92%, gap risk 93% -> Comparison Table.","sc":"chapter"},"topic:8:7":{"t":1,"r":111.04,"e":2.48,"d":1.93,"u":0.69,"g":0.95,"m":"active_recall_mcqs","title":"111. Alcoholic Hepatitis (p. 729)","rs":"Tier p1_high (urgency 0.69): importance 2.48/3, difficulty 1.93/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:0:19":{"t":0,"r":134.54,"e":2.32,"d":1.98,"u":0.71,"g":0.96,"m":"comparison_table","title":"20. Diseases of Pericardium (p. 137)","rs":"Tier p0_urgent (urgency 0.71): importance 2.32/3, difficulty 1.98/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:4:3":{"t":0,"r":136.12,"e":2.44,"d":1.99,"u":0.74,"g":0.96,"m":"comparison_table","title":"62. Malabsorption Syndrome (p. 412)","rs":"Tier p0_urgent (urgency 0.74): importance 2.44/3, difficulty 1.99/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:5:6":{"t":1,"r":108.41,"e":2.32,"d":1.87,"u":0.7,"g":0.95,"m":"active_recall_mcqs","title":"71. Complications of Blood Transfusion (p. 464)","rs":"Tier p1_high (urgency 0.70): importance 2.32/3, difficulty 1.87/3, high-yield 93%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:9:15":{"t":0,"r":135.65,"e":2.57,"d":1.78,"u":0.72,"g":0.95,"m":"active_recall_mcqs","title":"130. ABG Analysis Simplified Part 1 (p. 827)","rs":"Tier p0_urgent (urgency 0.72): importance 2.57/3, difficulty 1.78/3, high-yield 93%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:7:0":{"t":0,"r":139.29,"e":2.68,"d":2.07,"u":0.79,"g":0.96,"m":"comparison_table","title":"96. Systemic Lupus Erythematosus (p. 634)","rs":"Tier p0_urgent (urgency 0.79): importance 2.68/3, difficulty 2.07/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:0:18":{"t":0,"r":139.74,"e":2.62,"d":2.22,"u":0.79,"g":0.97,"m":"comparison_table","title":"19. Hypertension (p. 129)","rs":"Tier p0_urgent (urgency 0.79): importance 2.62/3, difficulty 2.22/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:6:11":{"t":1,"r":108.84,"e":2.26,"d":2.05,"u":0.69,"g":0.93,"m":"comparison_table","title":"88. Neuromyelitis Optica Spectrum Disorder (p. 586)","rs":"Tier p1_high (urgency 0.69): importance 2.26/3, difficulty 2.05/3, high-yield 95%, gap risk 93% -> Comparison Table.","sc":"chapter"},"topic:6:8":{"t":0,"r":137.51,"e":2.59,"d":1.96,"u":0.75,"g":0.96,"m":"comparison_table","title":"85. Guillian Barre Syndrome (p. 569)","rs":"Tier p0_urgent (urgency 0.75): importance 2.59/3, difficulty 1.96/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:2:3":{"t":0,"r":135.99,"e":2.46,"d":1.99,"u":0.72,"g":0.94,"m":"comparison_table","title":"39. Diseases of Adrenal Gland (p. 255)","rs":"Tier p0_urgent (urgency 0.72): importance 2.46/3, difficulty 1.99/3, high-yield 96%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:2:7":{"t":0,"r":136.18,"e":2.46,"d":1.99,"u":0.73,"g":0.96,"m":"comparison_table","title":"43. Disorders of Parathyroid Gland (p. 286)","rs":"Tier p0_urgent (urgency 0.73): importance 2.46/3, difficulty 1.99/3, high-yield 96%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:5:1":{"t":0,"r":138.62,"e":2.63,"d":2.08,"u":0.75,"g":0.93,"m":"active_recall_mcqs","title":"66. Chronic Myeloid Leukemia (p. 437)","rs":"Tier p0_urgent (urgency 0.75): importance 2.63/3, difficulty 2.08/3, high-yield 97%, gap risk 93% -> Active Recall MCQs.","sc":"chapter"},"topic:5:4":{"t":0,"r":140.27,"e":2.63,"d":2.28,"u":0.77,"g":0.96,"m":"active_recall_mcqs","title":"69. Multiple Myeloma (p. 452)","rs":"Tier p0_urgent (urgency 0.77): importance 2.63/3, difficulty 2.28/3, high-yield 98%, gap risk 96% -> Active Recall MCQs.","sc":"chapter"},"topic:8:4":{"t":0,"r":138.11,"e":2.61,"d":2.03,"u":0.74,"g":0.95,"m":"comparison_table","title":"108. Cirrhosis and Its Complications (p. 705)","rs":"Tier p0_urgent (urgency 0.74): importance 2.61/3, difficulty 2.03/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:0:13":{"t":0,"r":139.24,"e":2.73,"d":1.95,"u":0.83,"g":0.96,"m":"comparison_table","title":"14. Ischemic Heart Disease Part 1 (p. 94)","rs":"Tier p0_urgent (urgency 0.83): importance 2.73/3, difficulty 1.95/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:3:7":{"t":0,"r":137.26,"e":2.63,"d":1.87,"u":0.76,"g":0.95,"m":"active_recall_mcqs","title":"54. Chronic Kidney Disease (p. 357)","rs":"Tier p0_urgent (urgency 0.76): importance 2.63/3, difficulty 1.87/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:10:6":{"t":1,"r":106.6,"e":2.3,"d":1.66,"u":0.64,"g":0.92,"m":"flowchart_drill","title":"139. SARS COV-2/COVID-19 (p. 891)","rs":"Tier p1_high (urgency 0.64): importance 2.30/3, difficulty 1.66/3, high-yield 96%, gap risk 92% -> Flowchart Drill.","sc":"chapter"},"topic:8:6":{"t":0,"r":137.44,"e":2.51,"d":2.09,"u":0.72,"g":0.95,"m":"comparison_table","title":"110. Wilson Disease and Hemochromatosis (p. 719)","rs":"Tier p0_urgent (urgency 0.72): importance 2.51/3, difficulty 2.09/3, high-yield 97%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:0:23":{"t":0,"r":136.32,"e":2.62,"d":1.75,"u":0.77,"g":0.94,"m":"active_recall_mcqs","title":"24. Infective Endocarditis (p. 164)","rs":"Tier p0_urgent (urgency 0.77): importance 2.62/3, difficulty 1.75/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:1:5":{"t":0,"r":136.92,"e":2.59,"d":1.86,"u":0.75,"g":0.96,"m":"flowchart_drill","title":"33. ARDS (p. 212)","rs":"Tier p0_urgent (urgency 0.75): importance 2.59/3, difficulty 1.86/3, high-yield 97%, gap risk 96% -> Flowchart Drill.","sc":"chapter"},"topic:10:5":{"t":0,"r":137.17,"e":2.64,"d":1.84,"u":0.77,"g":0.94,"m":"active_recall_mcqs","title":"138. AIDS (p. 879)","rs":"Tier p0_urgent (urgency 0.77): importance 2.64/3, difficulty 1.84/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:5:9":{"t":0,"r":137.48,"e":2.58,"d":1.98,"u":0.76,"g":0.95,"m":"comparison_table","title":"74. Sickle Cell Disease, G-6PD Deficiency and Other Hemolytic Anemias (p. 486)","rs":"Tier p0_urgent (urgency 0.76): importance 2.58/3, difficulty 1.98/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:9:6":{"t":0,"r":136.92,"e":2.64,"d":1.8,"u":0.75,"g":0.95,"m":"active_recall_mcqs","title":"121. Bronchial Asthma (p. 776)","rs":"Tier p0_urgent (urgency 0.75): importance 2.64/3, difficulty 1.80/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:5:11":{"t":0,"r":138.55,"e":2.54,"d":2.16,"u":0.78,"g":0.97,"m":"comparison_table","title":"76. Platelet Disorders (p. 497)","rs":"Tier p0_urgent (urgency 0.78): importance 2.54/3, difficulty 2.16/3, high-yield 98%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:0:4":{"t":0,"r":135.3,"e":2.48,"d":1.83,"u":0.72,"g":0.94,"m":"comparison_table","title":"5. Mitral Regurgitation (p. 32)","rs":"Tier p0_urgent (urgency 0.72): importance 2.48/3, difficulty 1.83/3, high-yield 98%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:6:1":{"t":0,"r":133.59,"e":2.44,"d":1.67,"u":0.71,"g":0.94,"m":"active_recall_mcqs","title":"78. Headache and Migraine (p. 512)","rs":"Tier p0_urgent (urgency 0.71): importance 2.44/3, difficulty 1.67/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:4:4":{"t":0,"r":138.13,"e":2.58,"d":2.04,"u":0.81,"g":0.97,"m":"comparison_table","title":"63. Inflammatory Bowel Disease (p. 420)","rs":"Tier p0_urgent (urgency 0.81): importance 2.58/3, difficulty 2.04/3, high-yield 98%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:4:1":{"t":0,"r":136.3,"e":2.65,"d":1.71,"u":0.75,"g":0.93,"m":"comparison_table","title":"60. Peptic Ulcer Disease (p. 400)","rs":"Tier p0_urgent (urgency 0.75): importance 2.65/3, difficulty 1.71/3, high-yield 96%, gap risk 93% -> Comparison Table.","sc":"chapter"},"topic:9:7":{"t":0,"r":138.13,"e":2.65,"d":1.94,"u":0.75,"g":0.94,"m":"comparison_table","title":"122. COPD (p. 785)","rs":"Tier p0_urgent (urgency 0.75): importance 2.65/3, difficulty 1.94/3, high-yield 98%, gap risk 94% -> Comparison Table.","sc":"chapter"},"topic:7:4":{"t":0,"r":134.48,"e":2.37,"d":1.93,"u":0.71,"g":0.95,"m":"comparison_table","title":"100. Scleroderma Sjogren Syndrome (p. 662)","rs":"Tier p0_urgent (urgency 0.71): importance 2.37/3, difficulty 1.93/3, high-yield 95%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:6:10":{"t":0,"r":138.9,"e":2.63,"d":2.09,"u":0.77,"g":0.96,"m":"comparison_table","title":"87. Multiple Sclerosis (p. 580)","rs":"Tier p0_urgent (urgency 0.77): importance 2.63/3, difficulty 2.09/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:9:2":{"t":0,"r":138.22,"e":2.67,"d":1.94,"u":0.75,"g":0.94,"m":"active_recall_mcqs","title":"117. Pulmonary Thromboembolism (p. 756)","rs":"Tier p0_urgent (urgency 0.75): importance 2.67/3, difficulty 1.94/3, high-yield 97%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:7:5":{"t":0,"r":136.71,"e":2.49,"d":2.01,"u":0.72,"g":0.95,"m":"active_recall_mcqs","title":"101. Sarcoidosis (p. 669)","rs":"Tier p0_urgent (urgency 0.72): importance 2.49/3, difficulty 2.01/3, high-yield 98%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:7:2":{"t":0,"r":135.47,"e":2.44,"d":1.9,"u":0.71,"g":0.97,"m":"comparison_table","title":"98. Crystal Arthropathy (p. 649)","rs":"Tier p0_urgent (urgency 0.71): importance 2.44/3, difficulty 1.90/3, high-yield 97%, gap risk 97% -> Comparison Table.","sc":"chapter"},"topic:3:11":{"t":1,"r":107.36,"e":2.3,"d":1.72,"u":0.68,"g":0.94,"m":"active_recall_mcqs","title":"58. Renal Artery Stenosis (p. 388)","rs":"Tier p1_high (urgency 0.68): importance 2.30/3, difficulty 1.72/3, high-yield 96%, gap risk 94% -> Active Recall MCQs.","sc":"chapter"},"topic:6:12":{"t":0,"r":135.07,"e":2.41,"d":1.92,"u":0.7,"g":0.95,"m":"comparison_table","title":"89. Amyotrophic Lateral Sclerosis and Motor Neuron Disease (p. 590)","rs":"Tier p0_urgent (urgency 0.70): importance 2.41/3, difficulty 1.92/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:9:10":{"t":0,"r":136.7,"e":2.48,"d":2.09,"u":0.73,"g":0.96,"m":"comparison_table","title":"125. Interstitial Lung Disease (p. 803)","rs":"Tier p0_urgent (urgency 0.73): importance 2.48/3, difficulty 2.09/3, high-yield 92%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:5:7":{"t":0,"r":138.06,"e":2.56,"d":2.07,"u":0.74,"g":0.96,"m":"comparison_table","title":"72. Hodgkins and Non-Hodgkins Lymphoma (p. 472)","rs":"Tier p0_urgent (urgency 0.74): importance 2.56/3, difficulty 2.07/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:2:8":{"t":0,"r":136.57,"e":2.36,"d":2.2,"u":0.73,"g":0.96,"m":"comparison_table","title":"44. Multiple Endocrine Neoplasia (p. 295)","rs":"Tier p0_urgent (urgency 0.73): importance 2.36/3, difficulty 2.20/3, high-yield 97%, gap risk 96% -> Comparison Table.","sc":"chapter"},"topic:2:1":{"t":0,"r":137.66,"e":2.63,"d":1.92,"u":0.81,"g":0.95,"m":"comparison_table","title":"37. Diabetes Mellitus Part 2 (p. 237)","rs":"Tier p0_urgent (urgency 0.81): importance 2.63/3, difficulty 1.92/3, high-yield 96%, gap risk 95% -> Comparison Table.","sc":"chapter"},"topic:7:7":{"t":1,"r":110.58,"e":2.53,"d":1.78,"u":0.7,"g":0.95,"m":"active_recall_mcqs","title":"103. Axial Spondyloarthritis (p. 679)","rs":"Tier p1_high (urgency 0.70): importance 2.53/3, difficulty 1.78/3, high-yield 97%, gap risk 95% -> Active Recall MCQs.","sc":"chapter"},"topic:0:0":{"t":0,"r":134.54,"e":2.52,"d":1.73,"u":0.7,"g":0.91,"m":"active_recall_mcqs","title":"1. Heart Sounds Part 1 (p. 7)","rs":"Tier p0_urgent (urgency 0.70): importance 2.52/3, difficulty 1.73/3, high-yield 95%, gap risk 91% -> Active Recall MCQs.","sc":"chapter"},"topic:2:4":{"t":0,"r":138.64,"e":2.61,"d":2.07,"u":0.82,"g":0.97,"m":"flowchart_drill","title":"40. Cushing Syndrome (p. 266)","rs":"Tier p0_urgent (urgency 0.82): importance 2.61/3, difficulty 2.07/3, high-yield 97%, gap risk 97% -> Flowchart Drill.","sc":"chapter"}},"secMap":{"marrow-section-01":["topic:5:2",24,"questions"],"marrow-section-02":["topic:0:18",24,"questions"],"marrow-section-03":["topic:7:0",17,"questions"],"marrow-section-04":["topic:5:4",17,"questions"],"marrow-section-05":["topic:0:18",19,"questions"],"marrow-section-06":["topic:5:2",19,"questions"],"marrow-section-07":["topic:6:10",16,"questions"],"marrow-section-08":["topic:0:11",22,"questions"],"marrow-section-09":["topic:0:13",15,"questions"],"marrow-section-10":["topic:0:18",31,"questions"],"marrow-section-11":["topic:0:18",17,"questions"],"marrow-section-12":["topic:0:11",11,"questions"],"marrow-section-13":["topic:0:18",23,"questions"],"marrow-section-14":["topic:0:18",28,"questions"],"marrow-section-15":["topic:0:18",25,"questions"]},"qMap":{"01-001":"topic:5:2","01-003":"topic:0:22","01-004":"topic:2:5","01-005":"topic:6:6","01-006":"topic:9:5","01-008":"topic:3:9","01-009":"topic:2:5","01-010":"topic:2:0","01-011":"topic:6:0","01-013":"topic:0:26","01-014":"topic:0:11","01-016":"topic:2:2","01-017":"topic:0:5","01-018":"topic:0:11","01-021":"topic:8:1","01-024":"topic:3:9","01-025":"topic:9:5","01-026":"topic:0:11","01-028":"topic:3:6","01-029":"topic:3:5","01-030":"topic:9:5","01-033":"topic:2:9","01-034":"topic:6:7","01-035":"topic:6:3","01-037":"topic:9:14","01-038":"topic:0:20","01-039":"topic:6:0","01-040":"topic:0:11","01-041":"topic:6:4","01-042":"topic:0:14","01-043":"topic:3:1","01-044":"topic:8:8","02-001":"topic:5:2","02-002":"topic:0:11","02-003":"topic:9:4","02-004":"topic:6:3","02-005":"topic:0:24","02-006":"topic:0:14","02-007":"topic:9:5","02-008":"topic:9:1","02-009":"topic:6:13","02-010":"topic:8:0","02-012":"topic:9:5","02-014":"topic:7:1","02-015":"topic:2:5","02-016":"topic:6:3","02-017":"topic:3:1","02-018":"topic:7:1","02-019":"topic:7:3","02-020":"topic:0:26","02-022":"topic:6:2","02-023":"topic:3:6","02-027":"topic:8:7","02-028":"topic:0:19","02-029":"topic:4:3","02-030":"topic:0:11","02-032":"topic:5:6","02-034":"topic:9:15","02-035":"topic:7:0","02-036":"topic:0:19","02-038":"topic:0:18","03-001":"topic:6:2","03-002":"topic:3:6","03-004":"topic:6:6","03-005":"topic:0:11","03-006":"topic:6:11","03-007":"topic:0:26","03-009":"topic:7:1","03-010":"topic:7:0","03-012":"topic:6:2","03-014":"topic:0:11","03-015":"topic:6:8","03-016":"topic:9:4","03-017":"topic:5:6","03-018":"topic:9:15","03-019":"topic:2:9","03-020":"topic:8:0","03-021":"topic:0:11","03-022":"topic:8:1","03-023":"topic:2:3","03-024":"topic:2:7","04-001":"topic:5:1","04-004":"topic:5:4","04-006":"topic:7:1","04-008":"topic:6:13","04-009":"topic:6:0","04-010":"topic:9:5","04-011":"topic:9:4","04-012":"topic:0:18","04-014":"topic:0:14","04-016":"topic:0:18","04-017":"topic:8:4","04-018":"topic:2:5","04-020":"topic:0:13","04-021":"topic:0:11","04-023":"topic:0:14","04-024":"topic:3:7","04-025":"topic:8:4","04-026":"topic:7:1","04-028":"topic:10:6","04-029":"topic:0:26","04-031":"topic:8:6","05-003":"topic:2:9","05-004":"topic:0:23","05-005":"topic:7:1","05-006":"topic:4:3","05-007":"topic:1:5","05-008":"topic:8:6","05-009":"topic:7:3","05-010":"topic:10:5","05-011":"topic:6:7","05-013":"topic:5:9","05-014":"topic:7:3","05-015":"topic:6:13","05-016":"topic:8:6","05-017":"topic:0:11","05-018":"topic:0:11","05-019":"topic:9:14","05-020":"topic:0:18","05-021":"topic:10:5","05-022":"topic:9:4","05-023":"topic:0:18","05-024":"topic:2:5","05-025":"topic:0:24","05-026":"topic:10:5","05-027":"topic:0:20","05-028":"topic:0:11","05-029":"topic:6:4","06-001":"topic:0:11","06-002":"topic:9:6","06-003":"topic:10:5","06-004":"topic:5:2","06-005":"topic:9:5","06-006":"topic:6:8","06-007":"topic:5:11","06-008":"topic:0:4","06-009":"topic:8:4","06-010":"topic:0:11","06-011":"topic:0:11","06-012":"topic:0:11","06-014":"topic:0:11","06-015":"topic:6:1","06-016":"topic:4:4","06-017":"topic:6:8","06-018":"topic:4:1","06-019":"topic:5:9","06-020":"topic:7:1","06-021":"topic:7:0","06-022":"topic:0:26","06-023":"topic:9:14","06-024":"topic:2:7","06-025":"topic:1:5","07-001":"topic:2:5","07-002":"topic:8:4","07-004":"topic:9:7","07-005":"topic:5:11","07-006":"topic:7:4","07-007":"topic:0:26","07-008":"topic:9:15","07-009":"topic:2:9","07-010":"topic:0:19","07-011":"topic:7:3","07-013":"topic:0:20","07-014":"topic:6:10","07-015":"topic:4:3","07-017":"topic:5:9","07-018":"topic:9:2","07-021":"topic:0:20","07-022":"topic:0:26","07-023":"topic:2:0","08-001":"topic:9:4","08-002":"topic:6:13","08-003":"topic:2:0","08-004":"topic:10:5","08-005":"topic:9:14","08-006":"topic:2:7","08-007":"topic:7:5","08-008":"topic:7:2","08-009":"topic:10:6","08-011":"topic:0:11","08-012":"topic:6:11","08-014":"topic:6:6","08-015":"topic:3:11","08-016":"topic:3:9","08-017":"topic:3:1","08-018":"topic:10:6","08-019":"topic:6:1","08-020":"topic:0:20","08-022":"topic:2:5","08-023":"topic:6:12","08-024":"topic:8:0","08-025":"topic:6:0","08-026":"topic:6:2","08-028":"topic:0:20","09-001":"topic:6:1","09-002":"topic:0:4","09-003":"topic:0:4","09-004":"topic:8:4","09-005":"topic:9:5","09-006":"topic:6:7","09-008":"topic:4:4","09-009":"topic:7:3","09-010":"topic:9:15","09-011":"topic:9:6","09-013":"topic:7:4","09-014":"topic:0:13","09-015":"topic:9:5","09-016":"topic:3:1","09-017":"topic:0:5","09-018":"topic:0:14","09-019":"topic:2:3","09-020":"topic:7:3","09-021":"topic:0:14","10-001":"topic:2:0","10-002":"topic:7:0","10-003":"topic:9:10","10-004":"topic:7:1","10-005":"topic:10:5","10-006":"topic:8:8","10-007":"topic:6:13","10-008":"topic:4:4","10-009":"topic:3:6","10-013":"topic:0:11","10-014":"topic:6:13","10-017":"topic:6:8","10-018":"topic:5:7","10-019":"topic:6:3","10-020":"topic:2:5","10-021":"topic:9:5","10-022":"topic:6:8","10-023":"topic:1:5","10-024":"topic:0:11","10-027":"topic:0:26","10-028":"topic:3:7","10-029":"topic:6:0","10-030":"topic:8:0","10-031":"topic:6:13","10-032":"topic:0:20","10-035":"topic:7:0","10-036":"topic:0:11","10-037":"topic:6:6","10-038":"topic:2:3","10-039":"topic:2:8","10-040":"topic:8:7","10-041":"topic:2:1","10-042":"topic:3:7","10-043":"topic:0:18","10-044":"topic:0:11","10-045":"topic:6:3","10-046":"topic:4:4","10-047":"topic:0:22","10-049":"topic:2:5","10-050":"topic:7:0","10-051":"topic:7:5","10-052":"topic:0:18","10-054":"topic:6:13","10-055":"topic:4:1","10-056":"topic:9:5","10-057":"topic:0:11","10-058":"topic:2:7","10-059":"topic:8:0","10-061":"topic:7:5","10-062":"topic:0:20","11-001":"topic:2:1","11-002":"topic:6:4","11-003":"topic:10:5","11-004":"topic:6:1","11-006":"topic:0:11","11-007":"topic:7:5","11-009":"topic:0:23","11-010":"topic:8:1","11-011":"topic:2:9","11-012":"topic:0:19","11-013":"topic:8:4","11-014":"topic:8:8","11-015":"topic:3:5","11-016":"topic:0:22","11-017":"topic:0:11","11-019":"topic:2:8","11-020":"topic:0:18","11-022":"topic:8:0","12-001":"topic:0:4","12-002":"topic:7:7","12-004":"topic:0:11","12-005":"topic:8:0","12-006":"topic:2:5","12-007":"topic:10:5","12-008":"topic:6:3","12-009":"topic:10:5","12-010":"topic:10:5","12-011":"topic:6:12","12-012":"topic:0:4","12-013":"topic:0:11","12-014":"topic:6:6","12-015":"topic:3:1","12-017":"topic:7:2","13-001":"topic:9:5","13-003":"topic:0:11","13-005":"topic:0:26","13-006":"topic:0:11","13-007":"topic:5:11","13-008":"topic:6:3","13-009":"topic:10:6","13-011":"topic:8:0","13-012":"topic:2:5","13-013":"topic:9:1","13-014":"topic:3:9","13-016":"topic:7:4","13-017":"topic:9:10","13-018":"topic:2:5","13-019":"topic:3:11","13-021":"topic:0:0","13-022":"topic:2:5","13-023":"topic:9:5","13-024":"topic:9:15","13-025":"topic:0:13","13-026":"topic:0:18","13-028":"topic:7:5","13-029":"topic:8:1","13-030":"topic:3:6","13-031":"topic:0:11","13-032":"topic:0:18","13-033":"topic:2:0","13-034":"topic:0:11","13-036":"topic:2:4","13-037":"topic:3:5","13-038":"topic:2:0","14-002":"topic:0:11","14-004":"topic:0:23","14-005":"topic:2:2","14-006":"topic:2:5","14-007":"topic:9:15","14-008":"topic:0:13","14-009":"topic:7:0","14-011":"topic:2:0","14-012":"topic:2:8","14-013":"topic:7:3","14-014":"topic:0:11","14-015":"topic:9:4","14-016":"topic:3:5","14-018":"topic:6:12","14-019":"topic:9:15","14-020":"topic:10:6","14-021":"topic:6:12","14-022":"topic:4:3","14-023":"topic:10:6","14-024":"topic:8:0","14-025":"topic:0:18","14-026":"topic:5:11","14-027":"topic:7:7","14-028":"topic:5:9","14-029":"topic:10:5","14-030":"topic:6:8","14-031":"topic:6:12","14-032":"topic:5:9","14-033":"topic:8:1","14-034":"topic:7:4","14-036":"topic:4:4","14-037":"topic:6:8","14-038":"topic:0:19","14-039":"topic:7:5","14-040":"topic:7:7","14-041":"topic:3:5","14-042":"topic:4:4","14-043":"topic:0:11","14-044":"topic:2:3","15-002":"topic:9:6","15-003":"topic:0:26","15-004":"topic:2:5","15-005":"topic:9:5","15-006":"topic:7:3","15-007":"topic:0:19","15-008":"topic:9:15","15-009":"topic:0:11","15-010":"topic:2:3","15-011":"topic:6:6","15-012":"topic:6:4","15-013":"topic:0:18","15-014":"topic:2:0","15-015":"topic:2:7","15-016":"topic:0:5","15-018":"topic:9:5","15-019":"topic:7:7","15-020":"topic:2:3","15-021":"topic:8:6","15-022":"topic:0:26","15-023":"topic:6:3","15-026":"topic:3:9","15-029":"topic:9:2","15-030":"topic:9:2","15-031":"topic:6:4","15-032":"topic:9:4","15-035":"topic:2:9","15-036":"topic:0:11","15-037":"topic:0:26","15-038":"topic:8:8","15-039":"topic:6:7","15-040":"topic:0:11","15-041":"topic:6:1"}};
+ const D2_TIER=[
+  {key:'p0_urgent',label:'P0 Urgent',cls:'d2-p0'},
+  {key:'p1_high',label:'P1 High',cls:'d2-p1'},
+  {key:'p2_standard',label:'P2 Standard',cls:'d2-p2'},
+  {key:'p3_maintenance',label:'P3 Maintenance',cls:'d2-p3'}
+ ];
+ const D2_MODE={
+  active_recall_mcqs:'Active Recall MCQs',
+  comparison_table:'Comparison Table',
+  flowchart_drill:'Flowchart Drill',
+  quick_flashcard_skim:'Quick Flashcard Skim'
+ };
+ let d2BannerCollapsed=false;
+ let d2TierFilterValue='';
+ let d2SortValue='';
+ let gridSyncing=false;
+
+ // Apply open-count transparency & color depth + Decision 2 badges/sorting to dashboard topic cards
+ if(D2&&D2.enabled){
+  const d2Css=document.createElement('style');
+  d2Css.textContent=`
+   .d2-banner{border:1px solid #263042;background:linear-gradient(180deg,#090d14,#060606);border-radius:12px;padding:12px 14px;margin:10px 0 14px}
+   .d2-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+   .d2-title-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+   .d2-head h3{margin:0;font-size:.96rem;color:#fff}
+   .d2-sub{font-size:.76rem;color:#93c5fd}
+   .d2-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
+   .d2-chip{border:1px solid #2d3748;background:#0f172a;color:#cbd5e1;border-radius:999px;padding:3px 10px;font-size:.75rem;cursor:pointer}
+   .d2-chip:hover{background:#1e293b}
+   .d2-chip.active{border-color:#3b82f6;background:#1e3a5f;color:#fff}
+   .d2-rec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+   .d2-rec-card{border:1px solid #273244;background:#0c111a;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:4px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+   .d2-rec-card:hover{border-color:#3b82f6;background:#111927}
+   .d2-rec-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+   .d2-rec-title{font-weight:650;font-size:.84rem;color:#f4f4f5}
+   .d2-rec-meta{font-size:.73rem;color:#94a3b8;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+   .d2-badge{font-size:.69rem;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+   .d2-p0{background:rgba(153,27,27,.45);border-color:#ef4444;color:#fecaca}
+   .d2-p1{background:rgba(146,64,14,.42);border-color:#f59e0b;color:#fde68a}
+   .d2-p2{background:rgba(30,58,138,.42);border-color:#3b82f6;color:#bfdbfe}
+   .d2-p3{background:rgba(39,39,42,.65);border-color:#52525b;color:#d4d4d8}
+   .d2-mode{font-size:.69rem;font-weight:600;padding:2px 7px;border-radius:6px;background:#111827;border:1px solid #334155;color:#cbd5e1;white-space:nowrap}
+   .d2-card-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:2px 0 1px}
+   .d2-card-note{font-size:.74rem;color:#94a3b8;line-height:1.35}
+   .d2-study-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-8px 0 12px;padding:7px 11px;border-radius:9px;border:1px solid #222938;background:#0a0f17;font-size:.78rem;color:#cbd5e1}
+   .d2-study-metrics{font-size:.74rem;color:#94a3b8;margin-left:auto}
+  `;
+  document.head.appendChild(d2Css);
+ }
+
+ function d2SecInfo(secId){
+  if(!D2||!D2.enabled||!D2.secMap[secId])return null;
+  const entry=D2.secMap[secId];
+  const ch=D2.chapters[entry[0]];
+  if(!ch)return null;
+  return {key:entry[0],ch,nChaps:entry[1],scope:entry[2]};
+ }
+ function d2QuestionInfo(qId,secId){
+  if(!D2||!D2.enabled)return null;
+  if(qId&&D2.qMap&&D2.qMap[qId]){
+   const ch=D2.chapters[D2.qMap[qId]];
+   if(ch)return {ch,nChaps:1,scope:'question'};
+  }
+  return d2SecInfo(secId);
+ }
+ function makeD2BadgeEl(ch){
+  const t=D2_TIER[ch.t]||D2_TIER[2];
+  const sp=document.createElement('span');
+  sp.className='d2-badge '+t.cls;
+  sp.textContent=`${t.label} · ${Number(ch.r||0).toFixed(1)}`;
+  sp.title=ch.rs||'';
+  return sp;
+ }
+ function makeD2ModeEl(ch){
+  const sp=document.createElement('span');
+  sp.className='d2-mode';
+  sp.textContent=D2_MODE[ch.m]||ch.m||'Active Recall MCQs';
+  return sp;
+ }
+
+ const dashToolbar=document.querySelector('#dashboard .toolbar');
+ if(D2&&D2.enabled&&dashToolbar){
+  const banner=document.createElement('div');
+  banner.id='d2-dash-banner';
+  banner.className='d2-banner';
+  banner.innerHTML=`
+   <div class="d2-head">
+    <div class="d2-title-wrap">
+     <h3>Gemini Decision 2 — Priority Triage &amp; Recommended Next Study</h3>
+     <span id="d2-banner-meta" class="d2-sub"></span>
+    </div>
+    <button id="d2-toggle-rec" type="button" class="action" style="padding:4px 11px;font-size:.78rem">Hide recommendations</button>
+   </div>
+   <div id="d2-chip-bar" class="d2-chips"></div>
+   <div id="d2-rec-grid" class="d2-rec-grid"></div>
+  `;
+  dashToolbar.parentNode.insertBefore(banner,dashToolbar);
+
+  const tierSel=document.createElement('select');
+  tierSel.id='d2-tier-filter';
+  tierSel.innerHTML=`
+   <option value="">All Decision 2 tiers</option>
+   <option value="p0_urgent">P0 Urgent</option>
+   <option value="p1_high">P1 High</option>
+   <option value="p2_standard">P2 Standard</option>
+   <option value="p3_maintenance">P3 Maintenance</option>
+  `;
+  const sortSel=document.createElement('select');
+  sortSel.id='d2-sort';
+  sortSel.innerHTML=`
+   <option value="">Sort: Default topic order</option>
+   <option value="rank">Sort: Decision 2 Rank</option>
+   <option value="next">Sort: Next Study (Urgent + Unattempted)</option>
+  `;
+  dashToolbar.append(tierSel,sortSel);
+
+  tierSel.addEventListener('change',()=>{d2TierFilterValue=tierSel.value;renderD2Banner();styleCards();});
+  sortSel.addEventListener('change',()=>{d2SortValue=sortSel.value;styleCards();});
+  document.getElementById('d2-toggle-rec').addEventListener('click',()=>{
+   d2BannerCollapsed=!d2BannerCollapsed;
+   document.getElementById('d2-toggle-rec').textContent=d2BannerCollapsed?'Show recommendations':'Hide recommendations';
+   renderD2Banner();
+  });
+ }
+
+ function renderD2Banner(){
+  const metaEl=document.getElementById('d2-banner-meta');
+  const chipBar=document.getElementById('d2-chip-bar');
+  const recGrid=document.getElementById('d2-rec-grid');
+  if(!D2||!D2.enabled||!metaEl||!chipBar||!recGrid)return;
+  const counts=(D2.meta&&D2.meta.tier_counts)||{};
+  metaEl.textContent=`${D2.meta.scored_secs} topics triaged · ${D2.model} (0 output tokens)`;
+
+  chipBar.replaceChildren();
+  const mkChip=(label,val)=>{
+   const b=document.createElement('button');
+   b.type='button';
+   b.className='d2-chip'+(d2TierFilterValue===val?' active':'');
+   b.textContent=label;
+   b.addEventListener('click',()=>{
+    d2TierFilterValue=val;
+    const sel=document.getElementById('d2-tier-filter');
+    if(sel)sel.value=val;
+    renderD2Banner();
+    styleCards();
+   });
+   return b;
+  };
+  chipBar.append(
+   mkChip('All Tiers',''),
+   mkChip(`P0 Urgent (${counts.p0_urgent||0})`,'p0_urgent'),
+   mkChip(`P1 High (${counts.p1_high||0})`,'p1_high'),
+   mkChip(`P2 Standard (${counts.p2_standard||0})`,'p2_standard'),
+   mkChip(`P3 Maintenance (${counts.p3_maintenance||0})`,'p3_maintenance')
+  );
+
+  recGrid.classList.toggle('hidden',d2BannerCollapsed);
+  if(d2BannerCollapsed)return;
+
+  const secs=(typeof DATA!=='undefined'&&DATA.sections)?DATA.sections:[];
+  const scored=[];
+  for(let idx=0;idx<secs.length;idx++){
+   const sec=secs[idx];
+   const info=d2SecInfo(sec.id);
+   if(!info)continue;
+   const tObj=D2_TIER[info.ch.t]||D2_TIER[2];
+   if(d2TierFilterValue&&tObj.key!==d2TierFilterValue)continue;
+   const st=typeof topicStats==='function'?topicStats(sec):{total:sec.questions.length,done:0};
+   if(!st.total)continue;
+   const remFrac=(st.total-st.done)/st.total;
+   const score=Number(info.ch.r||0)+(st.done<st.total?40*remFrac:-60);
+   scored.push({sec,info,st,score,idx});
+  }
+  scored.sort((a,b)=>b.score-a.score||Number(b.info.ch.r)-Number(a.info.ch.r)||a.idx-b.idx);
+  recGrid.replaceChildren();
+  const top=scored.slice(0,4);
+  if(!top.length){
+   const emp=document.createElement('div');
+   emp.className='d2-sub';
+   emp.textContent='No topics match this Decision 2 tier.';
+   recGrid.appendChild(emp);
+   return;
+  }
+  for(const item of top){
+   const btn=document.createElement('button');
+   btn.type='button';
+   btn.className='d2-rec-card';
+   btn.title=item.info.ch.rs||'';
+   btn.addEventListener('click',()=>{
+    bump('topic',item.sec.id);
+    if(typeof openTopic==='function')openTopic(item.sec.id);
+   });
+   const topRow=document.createElement('div');topRow.className='d2-rec-top';
+   const tEl=document.createElement('span');tEl.className='d2-rec-title';tEl.textContent=item.sec.title;
+   topRow.append(tEl,makeD2BadgeEl(item.info.ch));
+   const metaRow=document.createElement('div');metaRow.className='d2-rec-meta';
+   const sEl=document.createElement('span');sEl.textContent=`${item.sec.system} · ${item.st.done}/${item.st.total} done`;
+   metaRow.append(sEl,makeD2ModeEl(item.info.ch));
+   const note=document.createElement('div');note.className='d2-card-note';
+   note.textContent=item.info.scope==='chapter'?`Ch: ${item.info.ch.title}`:(item.info.scope==='questions'?`Top of ${item.info.nChaps} chapters: ${item.info.ch.title}`:item.info.ch.title);
+   btn.append(topRow,metaRow,note);
+   recGrid.appendChild(btn);
+  }
+ }
+
+ const secOrigOrder=new Map();
+ if(typeof DATA!=='undefined'&&DATA.sections){
+  DATA.sections.forEach((s,i)=>secOrigOrder.set(s.title,i));
+ }
+
+ let gridObs=null;
  function styleCards(){
-  if(!grid)return;
-  const t=loadT(),th=loadTh();
-  for(const card of grid.querySelectorAll('.topic-card')){
-   const title=card.querySelector('h3')?.textContent||'';
-   const sec=(DATA.sections||[]).find(s=>s.title===title);
-   if(!sec)continue;
-   const count=Number(t.topics[FILE+'#topic='+sec.id]||0);
-   if(count<=0){
-    card.style.opacity=(th.op0/100).toFixed(2);
-    card.style.background='#080808';
-    card.style.borderColor='#292929';
-    card.style.boxShadow='none';
-   }else if(count===1){
-    card.style.opacity='0.93';
-    card.style.background=hexRgba(th.c1,th.a1);
-    card.style.borderColor=hexRgba(th.c1,Math.min(100,th.a1+45));
-    card.style.boxShadow='none';
-   }else if(count===2){
-    card.style.opacity='1';
-    card.style.background=hexRgba(th.c2,th.a2);
-    card.style.borderColor=hexRgba(th.c2,Math.min(100,th.a2+45));
-    card.style.boxShadow=`0 0 0 1px ${hexRgba(th.c2,35)}`;
+  if(!grid||gridSyncing)return;
+  gridSyncing=true;
+  if(gridObs)gridObs.disconnect();
+  try{
+   const t=loadT(),th=loadTh();
+   const cards=Array.from(grid.querySelectorAll('.topic-card'));
+   const oldEmpty=grid.querySelector('.d2-empty-msg');
+   if(oldEmpty)oldEmpty.remove();
+   let visibleCount=0;
+   const cardMeta=[];
+   for(const card of cards){
+    const title=card.querySelector('h3')?.textContent||'';
+    const sec=(DATA.sections||[]).find(s=>s.title===title);
+    if(!sec)continue;
+    const count=Number(t.topics[FILE+'#topic='+sec.id]||0);
+    if(count<=0){
+     card.style.opacity=(th.op0/100).toFixed(2);
+     card.style.background='#080808';
+     card.style.borderColor='#292929';
+     card.style.boxShadow='none';
+    }else if(count===1){
+     card.style.opacity='0.93';
+     card.style.background=hexRgba(th.c1,th.a1);
+     card.style.borderColor=hexRgba(th.c1,Math.min(100,th.a1+45));
+     card.style.boxShadow='none';
+    }else if(count===2){
+     card.style.opacity='1';
+     card.style.background=hexRgba(th.c2,th.a2);
+     card.style.borderColor=hexRgba(th.c2,Math.min(100,th.a2+45));
+     card.style.boxShadow=`0 0 0 1px ${hexRgba(th.c2,35)}`;
+    }else{
+     card.style.opacity='1';
+     card.style.background=`linear-gradient(135deg, ${hexRgba(th.c3a,th.a3)}, ${hexRgba(th.c3b,th.a3)})`;
+     card.style.borderColor=hexRgba(th.c3b,95);
+     card.style.boxShadow=`0 4px 14px ${hexRgba(th.c3a,35)}`;
+    }
+    let badge=card.querySelector('.open-count-pill');
+    if(!badge){
+     badge=document.createElement('span');
+     badge.className='open-count-pill';
+     badge.style.cssText='font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.4);color:#fff';
+     const bottom=card.querySelector('.card-bottom');
+     if(bottom)bottom.insertBefore(badge,bottom.lastElementChild);
+    }
+    badge.textContent=`Opened ×${count}`;
+
+    const info=d2SecInfo(sec.id);
+    if(info&&!card.querySelector('.d2-card-row')){
+     const row=document.createElement('div');
+     row.className='d2-card-row';
+     row.append(makeD2BadgeEl(info.ch),makeD2ModeEl(info.ch));
+     const note=document.createElement('div');
+     note.className='d2-card-note';
+     note.title=info.ch.rs||'';
+     note.textContent=info.scope==='chapter'?info.ch.title:(info.scope==='questions'?`Top across ${info.nChaps} chapters: ${info.ch.title}`:info.ch.title);
+     const metaEl=card.querySelector('.topic-meta');
+     if(metaEl){
+      metaEl.parentNode.insertBefore(row,metaEl);
+      metaEl.parentNode.insertBefore(note,metaEl);
+     }
+    }
+    const tierKey=info?(D2_TIER[info.ch.t]||D2_TIER[2]).key:'';
+    const matchTier=!d2TierFilterValue||tierKey===d2TierFilterValue;
+    card.classList.toggle('hidden',!matchTier);
+    if(matchTier)visibleCount++;
+
+    const st=typeof topicStats==='function'?topicStats(sec):{total:sec.questions.length,done:0};
+    const remFrac=st.total?(st.total-st.done)/st.total:0;
+    const rank=info?Number(info.ch.r||0):-1;
+    const nextScore=info?(rank+(st.done<st.total?40*remFrac:-60)):-1;
+    cardMeta.push({card,rank,nextScore,orig:secOrigOrder.get(sec.title)??0});
+   }
+
+   if(d2SortValue==='rank'){
+    cardMeta.sort((a,b)=>b.rank-a.rank||a.orig-b.orig);
+   }else if(d2SortValue==='next'){
+    cardMeta.sort((a,b)=>b.nextScore-a.nextScore||b.rank-a.rank||a.orig-b.orig);
    }else{
-    card.style.opacity='1';
-    card.style.background=`linear-gradient(135deg, ${hexRgba(th.c3a,th.a3)}, ${hexRgba(th.c3b,th.a3)})`;
-    card.style.borderColor=hexRgba(th.c3b,95);
-    card.style.boxShadow=`0 4px 14px ${hexRgba(th.c3a,35)}`;
+    cardMeta.sort((a,b)=>a.orig-b.orig);
    }
-   let badge=card.querySelector('.open-count-pill');
-   if(!badge){
-    badge=document.createElement('span');
-    badge.className='open-count-pill';
-    badge.style.cssText='font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.4);color:#fff';
-    const bottom=card.querySelector('.card-bottom');
-    if(bottom)bottom.insertBefore(badge,bottom.lastElementChild);
+   if(cardMeta.some((it,i)=>it.card!==cards[i])){
+    for(const it of cardMeta)grid.appendChild(it.card);
    }
-   badge.textContent=`Opened ×${count}`;
+
+   if(cards.length>0&&visibleCount===0&&d2TierFilterValue){
+    const p=document.createElement('p');
+    p.className='empty d2-empty-msg';
+    p.textContent='No topics match the selected Decision 2 tier.';
+    grid.appendChild(p);
+   }
+   renderD2Banner();
+  }finally{
+   gridSyncing=false;
+   if(grid&&gridObs)gridObs.observe(grid,{childList:true});
   }
  }
  if(grid){
-  new MutationObserver(styleCards).observe(grid,{childList:true});
+  gridObs=new MutationObserver(styleCards);
+  gridObs.observe(grid,{childList:true});
   styleCards();
+ }
+
+ function syncStudyD2Bar(){
+  if(!D2||!D2.enabled||typeof active==='undefined'||!active||typeof currentQuestion!=='function')return;
+  const subEl=document.getElementById('topic-subtitle');
+  if(!subEl)return;
+  let bar=document.getElementById('d2-study-bar');
+  if(!bar){
+   bar=document.createElement('div');
+   bar.id='d2-study-bar';
+   bar.className='d2-study-bar';
+   subEl.parentNode.insertBefore(bar,subEl.nextSibling);
+  }
+  const q=currentQuestion();
+  const info=d2QuestionInfo(q?q.id:'',active.id);
+  if(!info){bar.classList.add('hidden');return;}
+  bar.classList.remove('hidden');
+  bar.replaceChildren();
+  bar.append(makeD2BadgeEl(info.ch),makeD2ModeEl(info.ch));
+  const chSpan=document.createElement('span');
+  chSpan.textContent=info.ch.title;
+  chSpan.title=info.ch.rs||'';
+  const metSpan=document.createElement('span');
+  metSpan.className='d2-study-metrics';
+  metSpan.textContent=`Exam ${Number(info.ch.e).toFixed(2)}/3 · Diff ${Number(info.ch.d).toFixed(2)}/3 · Urgency ${Math.round(info.ch.u*100)}% · Gap ${Math.round(info.ch.g*100)}%`;
+  bar.append(chSpan,metSpan);
  }
  // Minimize the top question-number navigator panel when a topic has >20 questions
  const navStyle=document.createElement('style');
@@ -361,6 +656,7 @@ boot();
 
  function enhanceOptions(){
   if(!qCard||typeof active==='undefined'||!active||typeof currentQuestion!=='function')return;
+  syncStudyD2Bar();
   const q=currentQuestion(),s=qstate(q);
   enhanceExplanation(q,s);
   if(typeof syncResetBtn==='function')syncResetBtn();
